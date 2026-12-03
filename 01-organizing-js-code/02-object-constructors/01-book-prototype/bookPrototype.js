@@ -1,3 +1,11 @@
 export function Book(title, author, pages, read) {
-  // your code here
+  this.title = title;
+  this.author = author;
+  this.pages = pages;
+  this.read = read;
 }
+
+Book.prototype.info = function () {
+  const status = this.read ? "already read" : "not read yet";
+  return `${this.title} by ${this.author}, ${this.pages} pages, ${status}`;
+};

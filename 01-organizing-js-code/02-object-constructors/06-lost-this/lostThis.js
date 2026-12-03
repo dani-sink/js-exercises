@@ -13,7 +13,7 @@ export function clickTimes(handler, n) {
 
 export function setupCounter() {
   const counter = new Counter();
-  clickTimes(counter.increment, 3);
+  clickTimes(counter.increment.bind(counter), 3); // fix 1: bind
   return counter;
 }
 
@@ -27,5 +27,5 @@ Greeter.prototype.greet = function (name) {
 
 export function greetAll(names) {
   const greeter = new Greeter("Hello");
-  return names.map(greeter.greet);
+  return names.map((name) => greeter.greet(name)); // fix 2: arrow wrapper
 }
